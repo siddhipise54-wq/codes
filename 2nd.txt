@@ -1,0 +1,72 @@
+Assignment 2 – Medical Diagnosis Expert System
+
+print("----- MEDICAL DIAGNOSIS EXPERT SYSTEM -----")
+print("Answer with yes or no.")
+
+fever = input("Do you have fever? ").lower()
+cough = input("Do you have cough? ").lower()
+sore_throat = input("Do you have sore throat? ").lower()
+headache = input("Do you have headache? ").lower()
+breathing_difficulty = input("Do you have difficulty breathing? ").lower()
+diarrhea = input("Do you have diarrhea? ").lower()
+stomach_pain = input("Do you have stomach pain? ").lower()
+vomiting = input("Do you have vomiting? ").lower()
+body_ache = input("Do you have body ache? ").lower()
+fatigue = input("Do you have fatigue? ").lower()
+rash = input("Do you have skin rash? ").lower()
+joint_pain = input("Do you have joint pain? ").lower()
+chills = input("Do you have chills? ").lower()
+sneezing = input("Do you have sneezing? ").lower()
+runny_nose = input("Do you have runny nose? ").lower()
+loss_smell = input("Do you have loss of smell? ").lower()
+loss_taste = input("Do you have loss of taste? ").lower()
+chest_pain = input("Do you have chest pain? ").lower()
+frequent_urination = input("Do you have frequent urination? ").lower()
+burning_urination = input("Do you have burning while urinating? ").lower()
+
+print("\nResult:")
+print("----------------------------------------")
+if fever == "yes" and cough == "yes" and body_ache == "yes" and fatigue == "yes":
+    print("Possible Disease: Influenza")
+elif sneezing == "yes" and runny_nose == "yes" and sore_throat == "yes":
+    print("Possible Disease: Common Cold")
+elif fever == "yes" and cough == "yes" and loss_smell == "yes" and loss_taste == "yes":
+    print("Possible Disease: COVID-19")
+elif fever == "yes" and headache == "yes" and joint_pain == "yes" and rash == "yes":
+    print("Possible Disease: Dengue")
+elif fever == "yes" and chills == "yes" and headache == "yes" and body_ache == "yes":
+    print("Possible Disease: Malaria")
+elif fever == "yes" and cough == "yes" and breathing_difficulty == "yes" and chest_pain == "yes":
+    print("Possible Disease: Pneumonia")
+elif diarrhea == "yes" and vomiting == "yes" and stomach_pain == "yes":
+    print("Possible Disease: Food Poisoning")
+elif frequent_urination == "yes" and burning_urination == "yes" and fever == "yes":
+    print("Possible Disease: Urinary Tract Infection")
+elif sneezing == "yes" and runny_nose == "yes" and rash == "yes":
+    print("Possible Disease: Allergy")
+elif headache == "yes" and vomiting == "yes" and fatigue == "yes":
+    print("Possible Disease: Migraine")
+else:
+    print("Disease could not be identified.")
+print("----------------------------------------")
+
+
+Aim
+To implement a medical diagnosis expert system using Python that identifies possible diseases based on the symptoms entered by the user.
+Theory
+A Medical Diagnosis Expert System is an AI-based system that uses predefined rules and symptoms to identify possible diseases. It asks the user questions about symptoms such as fever, cough, headache, vomiting and others.
+
+The system uses conditional statements (if, elif, and else) to compare the symptoms entered by the user with predefined disease rules. Based on the matching symptoms, it displays a possible disease such as Influenza, Common Cold, COVID-19, Dengue or others.
+
+This system demonstrates the use of rule-based reasoning in Artificial Intelligence.
+Algorithm
+1. Start.
+2. Display the instructions to answer symptom questions with yes or no.
+3. Take input from the user for various symptoms.
+4. Convert the inputs into lowercase.
+5. Compare the entered symptoms with predefined disease conditions.
+6. If the symptoms match a condition, display the corresponding possible disease.
+7. If no condition matches, display that the disease could not be identified.
+8. Stop.
+Conclusion
+The Medical Diagnosis Expert System was successfully implemented using Python. It uses predefined rules and user-input symptoms to identify possible diseases. This demonstrates how rule-based Artificial Intelligence can be used for basic medical diagnosis support.

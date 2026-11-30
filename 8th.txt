@@ -1,0 +1,61 @@
+Assignment 8 – Medical Expert System using Prolog
+
+% Knowledge Base: Symptoms
+symptom(ravi, fever).
+symptom(ravi, cough).
+symptom(ravi, body_pain).
+
+symptom(amit, sneezing).
+symptom(amit, runny_nose).
+
+symptom(neha, headache).
+symptom(neha, fever).
+
+% Expert Rules
+possible_flu(X) :-
+    symptom(X, fever),
+    symptom(X, cough),
+    symptom(X, body_pain).
+
+possible_cold(X) :-
+    symptom(X, sneezing),
+    symptom(X, runny_nose).
+
+needs_medical_advice(X) :-
+    symptom(X, fever),
+    symptom(X, headache).
+
+% Recommendations
+recommendation(X, rest_and_fluids) :-
+    possible_flu(X).
+
+recommendation(X, rest_and_hydration) :-
+    possible_cold(X).
+
+recommendation(X, consult_a_healthcare_professional) :-
+    needs_medical_advice(X).
+
+% Example queries:
+% possible_flu(ravi).
+% possible_cold(amit).
+% needs_medical_advice(neha).
+% recommendation(ravi, X).
+
+To implement a Medical Expert System using Prolog by using facts, rules and queries to identify possible diseases and provide recommendations.
+Theory
+Prolog is a logic-based programming language used in Artificial Intelligence. It uses facts and rules to derive conclusions from available information.
+
+In this program, symptoms of different individuals are stored as facts. Rules are defined to identify possible flu, common cold and the need for medical advice. Recommendations are generated based on the conditions satisfied by the rules.
+
+The system uses logical inference to match symptoms with predefined rules and provide suitable recommendations.
+Algorithm
+1. Start.
+2. Define symptoms of individuals as facts.
+3. Define rules for possible flu, common cold and medical advice.
+4. Define recommendation rules based on the identified conditions.
+5. Execute queries to check possible diseases and recommendations.
+6. Prolog matches the facts with the defined rules.
+7. Display the results of the queries.
+8. Stop.
+Conclusion
+The Medical Expert System was successfully implemented using Prolog. It uses facts, rules and logical queries to identify possible medical conditions and provide recommendations. This demonstrates the application of logic programming and rule-based reasoning in Artificial Intelligence.

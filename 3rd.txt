@@ -1,0 +1,58 @@
+Assignment 3 – Domestic Robot using Means-End Analysis
+
+def move_robot(start, end):
+    print("MOVE:", start, "->", end)
+
+def pickup(obj, place):
+    print("PICKUP:", obj, "from", place)
+
+def putdown(obj, place):
+    print("PUTDOWN:", obj, "at", place)
+
+def stack(obj1, obj2, place):
+    print("STACK:", obj1, "on", obj2, "at", place)
+
+print("Initial State: A, B, C are at P1")
+print("Goal State: A on B on C at P2")
+
+print("\nStep 1: Transfer C")
+pickup("C", "P1")
+move_robot("P1", "P2")
+putdown("C", "P2")
+
+print("\nStep 2: Transfer and Stack B")
+move_robot("P2", "P1")
+pickup("B", "P1")
+move_robot("P1", "P2")
+stack("B", "C", "P2")
+
+print("\nStep 3: Transfer and Stack A")
+move_robot("P2", "P1")
+pickup("A", "P1")
+move_robot("P1", "P2")
+stack("A", "B", "P2")
+
+print("\nFinal State: A is on B and B is on C at P2")
+print("Goal Achieved Successfully!")
+
+Aim
+To implement a domestic robot task using Means-End Analysis to achieve a goal state by performing a sequence of actions.
+Theory
+Means-End Analysis is an Artificial Intelligence problem-solving technique that compares the current state with the desired goal state and identifies the differences between them.
+
+The system selects suitable actions to reduce these differences and gradually reach the goal. In this program, a robot transfers objects A, B and C from position P1 to P2 and stacks them in the required order.
+
+The robot performs actions such as MOVE, PICKUP, PUTDOWN and STACK to achieve the goal state.
+Algorithm
+1. Start.
+2. Define the actions MOVE, PICKUP, PUTDOWN and STACK.
+3. Display the initial state and goal state.
+4. Transfer object C from P1 to P2.
+5. Move the robot back to P1 and pick up object B.
+6. Move B to P2 and stack it on C.
+7. Move the robot back to P1 and pick up object A.
+8. Move A to P2 and stack it on B.
+9. Display the final state and goal achieved message.
+10. Stop.
+Conclusion
+The domestic robot task was successfully implemented using Means-End Analysis. The robot performed a sequence of actions to reduce the difference between the initial state and the goal state. This demonstrates how AI can plan actions to achieve a desired objective.

@@ -1,0 +1,74 @@
+Assignment 4 – Minimax with Alpha-Beta Pruning
+
+import math
+
+def count_nodes(node):
+    if isinstance(node, int):
+        return 1
+    return 1 + sum(count_nodes(child) for child in node)
+
+def alpha_beta(node, alpha, beta, maximizing_player, stats):
+    if isinstance(node, int):
+        stats["leaves_evaluated"] += 1
+        print("Evaluating leaf:", node)
+        return node
+
+    if maximizing_player:
+        best_value = -math.inf
+        for index, child in enumerate(node):
+            value = alpha_beta(child, alpha, beta, False, stats)
+            best_value = max(best_value, value)
+            alpha = max(alpha, best_value)
+            if alpha >= beta:
+                remaining = node[index + 1:]
+                if remaining:
+                    print(f"Cutoff at MAX: alpha={alpha}, beta={beta}")
+                    for branch in remaining:
+                        stats["nodes_pruned"] += count_nodes(branch)
+                        print("Pruned branch (not evaluated):", branch)
+                break
+        return best_value
+    else:
+        best_value = math.inf
+        for index, child in enumerate(node):
+            value = alpha_beta(child, alpha, beta, True, stats)
+            best_value = min(best_value, value)
+            beta = min(beta, best_value)
+            if alpha >= beta:
+                remaining = node[index + 1:]
+                if remaining:
+                    print(f"Cutoff at MIN: alpha={alpha}, beta={beta}")
+                    for branch in remaining:
+                        stats["nodes_pruned"] += count_nodes(branch)
+                        print("Pruned branch (not evaluated):", branch)
+                break
+        return best_value
+
+game_tree = [[[3, 5], [6, 9]], [[1, 2], [0, 7]]]
+stats = {"leaves_evaluated": 0, "nodes_pruned": 0}
+result = alpha_beta(game_tree, -math.inf, math.inf, True, stats)
+print("\nFinal minimax value at the root:", result)
+print("Leaf nodes evaluated:", stats["leaves_evaluated"])
+print("Nodes pruned:", stats["nodes_pruned"])
+
+Aim
+To implement the Minimax algorithm with Alpha-Beta Pruning to find the optimal decision in a game tree while reducing unnecessary node evaluations.
+Theory
+Minimax is a decision-making algorithm used in Artificial Intelligence for two-player games. It assumes that one player tries to maximize the score (MAX) while the other tries to minimize the score (MIN).
+
+Alpha-Beta Pruning is an optimization technique used with Minimax to remove branches that do not affect the final decision. It uses two values:
+- Alpha (α): Best value found so far for the MAX player.
+- Beta (β): Best value found so far for the MIN player.
+When alpha becomes greater than or equal to beta, further branches are pruned, reducing the number of nodes evaluated.
+Algorithm
+1. Start.
+2. Define the game tree and initialize alpha and beta values.
+3. If the current node is a leaf node, return its value.
+4. If the current player is MAX, select the maximum value from its child nodes and update alpha.
+5. If the current player is MIN, select the minimum value from its child nodes and update beta.
+6. If alpha is greater than or equal to beta, prune the remaining branches.
+7. Continue evaluating the tree until the root node is reached.
+8. Display the final Minimax value, evaluated leaf nodes and pruned nodes.
+9. Stop.
+Conclusion
+The Minimax algorithm with Alpha-Beta Pruning was successfully implemented. It finds the optimal decision by maximizing or minimizing values while pruning unnecessary branches. This reduces the number of nodes evaluated and improves the efficiency of the search process.

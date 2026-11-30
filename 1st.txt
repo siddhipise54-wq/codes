@@ -1,0 +1,106 @@
+Assignment 1 – 8-Puzzle using A* Algorithm
+
+
+
+import heapq
+
+GOAL = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+def heuristic(state):
+    distance = 0
+    for i in range(9):
+        if state[i] != 0:
+            goal_index = GOAL.index(state[i])
+            distance += abs(i // 3 - goal_index // 3)
+            distance += abs(i % 3 - goal_index % 3)
+    return distance
+
+def get_neighbors(state):
+    neighbors = []
+    zero = state.index(0)
+    row, col = zero // 3, zero % 3
+    for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+        nr, nc = row + dr, col + dc
+        if 0 <= nr < 3 and 0 <= nc < 3:
+            ni = nr * 3 + nc
+            new_state = list(state)
+            new_state[zero], new_state[ni] = new_state[ni], new_state[zero]
+            neighbors.append(tuple(new_state))
+    return neighbors
+
+def print_puzzle(state):
+    for i in range(0, 9, 3):
+        print(state[i], state[i + 1], state[i + 2])
+    print()
+
+def a_star(start):
+    open_list = [(heuristic(start), start)]
+    g_cost = {start: 0}
+    parent = {start: None}
+    visited = set()
+    while open_list:
+        _, current = heapq.heappop(open_list)
+        if current in visited:
+            continue
+        visited.add(current)
+        if current == GOAL:
+            path = []
+            while current is not None:
+                path.append(current)
+                current = parent[current]
+            return path[::-1]
+        for neighbor in get_neighbors(current):
+            if neighbor in visited:
+                continue
+            new_g = g_cost[current] + 1
+            if neighbor not in g_cost or new_g < g_cost[neighbor]:
+                g_cost[neighbor] = new_g
+                parent[neighbor] = current
+                heapq.heappush(open_list, (new_g + heuristic(neighbor), neighbor))
+    return None
+
+initial_state = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+print("===== 8-PUZZLE USING A* ALGORITHM =====")
+print("Initial State:")
+print_puzzle(initial_state)
+print("Goal State:")
+print_puzzle(GOAL)
+solution = a_star(initial_state)
+if solution:
+    print("Solution Path:")
+    for step, state in enumerate(solution):
+        print("Step", step)
+        print_puzzle(state)
+    print("Total moves:", len(solution) - 1)
+else:
+    print("No solution exists.")
+Assignment 1 – 8-Puzzle Using A* Algorithm
+Aim
+To implement the 8-Puzzle problem using the A* search algorithm to find the optimal path from the initial state to the goal state.
+Theory
+The 8-Puzzle is a sliding puzzle consisting of a 3×3 grid with 8 numbered tiles and one empty space. The objective is to arrange the tiles into a specific goal configuration by moving tiles into the empty space.
+
+A* is an informed search algorithm that finds the shortest path using the evaluation function:
+\[
+f(n)=g(n)+h(n)
+\]
+
+- g(n): Cost of moves taken from the initial state to the current state.
+- h(n): Estimated cost from the current state to the goal state.
+- f(n): Total estimated cost of reaching the goal.
+In this program, the Manhattan Distance heuristic is used. It calculates the sum of horizontal and vertical distances of each tile from its goal position, excluding the empty tile (0). A* selects the state with the lowest estimated cost and continues until the goal state is reached.
+Algorithm
+1. Start.
+2. Define the goal state of the 8-Puzzle.
+3. Initialize the starting state, open list, cost dictionary and parent dictionary.
+4. Calculate the Manhattan Distance heuristic for the starting state.
+5. Select the state with the lowest \(f(n)=g(n)+h(n)\) from the open list.
+6. Check if the current state is the goal state.
+7. If the goal is reached, reconstruct and display the solution path.
+8. Otherwise, generate neighbouring states by moving the empty tile up, down, left or right.
+9. Calculate the new cost for each neighbour and update its cost and parent if a better path is found.
+10. Repeat steps 5–9 until the goal is reached or the open list becomes empty.
+11. If no solution is found, display that no solution exists.
+12. Stop.
+Conclusion
+The 8-Puzzle problem was successfully implemented using the A* search algorithm. The Manhattan Distance heuristic helped guide the search towards the goal state efficiently. The algorithm finds an optimal solution path by considering both the cost of moves already taken and the estimated cost to reach the goal.

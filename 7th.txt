@@ -1,0 +1,50 @@
+Assignment 7 – Family Relationship System using Prolog
+
+% Facts
+parent(ram, shyam).
+parent(shyam, mohan).
+parent(ram, sita).
+parent(sita, gita).
+
+% Rules
+grandparent(X, Y) :-
+    parent(X, Z),
+    parent(Z, Y).
+
+sibling(X, Y) :-
+    parent(Z, X),
+    parent(Z, Y),
+    X \= Y.
+
+ancestor(X, Y) :-
+    parent(X, Y).
+
+ancestor(X, Y) :-
+    parent(X, Z),
+    ancestor(Z, Y).
+
+% Example queries:
+% grandparent(ram, mohan).
+% grandparent(ram, gita).
+% sibling(shyam, sita).
+% ancestor(ram, mohan).
+
+Aim
+To implement a family relationship system using Prolog by defining facts and rules to identify relationships such as grandparent, sibling and ancestor.
+Theory
+Prolog is a logic programming language used in Artificial Intelligence. It works using facts, rules and queries.
+- Facts: Represent known information, such as parent relationships.
+- Rules: Define relationships using logical conditions.
+- Queries: Ask the system to check whether a relationship is true.
+In this program, parent relationships are defined as facts. Rules are used to identify grandparent, sibling and ancestor relationships. The system uses logical inference to answer queries about family relationships.
+Algorithm
+1. Start.
+2. Define parent relationships as facts.
+3. Define the grandparent rule using parent relationships.
+4. Define the sibling rule using a common parent and inequality.
+5. Define the ancestor rule using direct and recursive parent relationships.
+6. Execute queries to check grandparent, sibling and ancestor relationships.
+7. Display the results of the queries.
+8. Stop.
+Conclusion
+The Family Relationship System was successfully implemented using Prolog. Facts and rules were used to identify grandparent, sibling and ancestor relationships. This demonstrates the use of logic programming and inference in Artificial Intelligence.

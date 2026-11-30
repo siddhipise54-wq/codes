@@ -1,0 +1,109 @@
+Assignment 6 – NLP: Sentence Segmentation, Tokenization, POS Tagging and Syntactic Parsing
+
+
+import re
+
+DETERMINERS = ["a", "an", "the"]
+PRONOUNS = ["i", "you", "he", "she", "it", "we", "they"]
+PREPOSITIONS = ["in", "on", "at", "to"]
+ADJECTIVES = ["good", "big", "small", "intelligent", "red", "quick",
+              "with", "from", "under", "over"]
+VERBS = {
+    "am", "is", "are", "was", "were", "read", "reads", "write", "writes",
+    "play", "plays", "run", "runs", "eat", "eats", "go", "goes", "like", "likes"
+}
+
+def segment_sentences(text):
+    parts = re.split(r'(?<=[.!?])\s+', text.strip())
+    return [part.strip() for part in parts if part.strip()]
+
+def tokenize(sentence):
+    return re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", sentence)
+
+def get_pos_tag(word):
+    word_lower = word.lower()
+    if word_lower in DETERMINERS:
+        return "DET"
+    elif word_lower in PRONOUNS:
+        return "PRON"
+    elif word_lower in VERBS or word_lower.endswith(("ing", "ed")):
+        return "VERB"
+    elif word_lower in PREPOSITIONS:
+        return "PREP"
+    elif word_lower in ADJECTIVES:
+        return "ADJ"
+    else:
+        return "NOUN"
+
+def display_parse_tree(tagged_words):
+    verb_index = next(
+        (index for index, (_, tag) in enumerate(tagged_words) if tag == "VERB"),
+        None
+    )
+    print("Sentence (S)")
+    if verb_index is None:
+        print("|-- Unable to build a simple parse: no verb was found.")
+        return
+
+    subject = tagged_words[:verb_index]
+    verb = tagged_words[verb_index]
+    object_words = tagged_words[verb_index + 1:]
+
+    print("|-- Noun Phrase (NP)")
+    for index, (word, tag) in enumerate(subject):
+        branch = "`--" if index == len(subject) - 1 else "|--"
+        print(f"|   {branch} {tag}: {word}")
+
+    print("`-- Verb Phrase (VP)")
+    print(f"    |-- VERB: {verb[0]}")
+    if object_words:
+        print("    `-- Noun Phrase (NP)")
+        for index, (word, tag) in enumerate(object_words):
+            branch = "`--" if index == len(object_words) - 1 else "|--"
+            print(f"        {branch} {tag}: {word}")
+
+text = input("Enter an assertive English sentence: ")
+sentences = segment_sentences(text)
+
+print("\n1. Sentence Segmentation:")
+for sentence in sentences:
+    print(sentence)
+
+for sentence_number, sentence in enumerate(sentences, start=1):
+    words = tokenize(sentence)
+    print(f"\n2. Word Tokenization (Sentence {sentence_number}):")
+    print(words)
+
+    tagged_words = []
+    print(f"\n3. POS Tagging (Sentence {sentence_number}):")
+    for word in words:
+        tag = get_pos_tag(word)
+        tagged_words.append((word, tag))
+        print(f"{word} -> {tag}")
+
+    print(f"\n4. Syntactic Parsing (Sentence {sentence_number}):")
+    display_parse_tree(tagged_words)
+
+Aim
+To implement Natural Language Processing (NLP) techniques in Python for sentence segmentation, word tokenization, Part-of-Speech (POS) tagging and syntactic parsing of English sentences.
+Theory
+Natural Language Processing (NLP) is a branch of Artificial Intelligence that enables computers to understand, process and analyze human language.
+
+This program performs four basic NLP tasks:
+- Sentence Segmentation: Divides a paragraph or text into individual sentences using punctuation marks such as full stops, question marks and exclamation marks.
+- Word Tokenization: Splits a sentence into individual words using regular expressions.
+- POS Tagging: Assigns grammatical tags such as noun (NOUN), verb (VERB), adjective (ADJ), pronoun (PRON), preposition (PREP) and determiner (DET) to words.
+- Syntactic Parsing: Arranges tagged words into a basic sentence structure consisting of a Sentence (S), Noun Phrase (NP) and Verb Phrase (VP).
+The program uses predefined word lists and regular expressions to perform these NLP operations.
+Algorithm
+1. Start.
+2. Take an English sentence or text as input from the user.
+3. Perform sentence segmentation using punctuation marks.
+4. Split each sentence into individual words using tokenization.
+5. Assign POS tags to each word using predefined word lists and rules.
+6. Identify the first verb in the tagged sentence.
+7. Divide the sentence into a Noun Phrase (NP) and Verb Phrase (VP).
+8. Display the sentence segmentation, tokenized words, POS tags and basic parse tree.
+9. Stop.
+Conclusion
+The NLP program was successfully implemented using Python. It performs sentence segmentation, word tokenization, POS tagging and basic syntactic parsing. This demonstrates how Natural Language Processing techniques can be used to process and analyze English language sentences.

@@ -1,0 +1,48 @@
+Assignment 5 – Hill Climbing Algorithm
+
+def heuristic(state, goal):
+    return abs(goal - state)
+
+def hill_climbing(start, goal):
+    current = start
+    while current != goal:
+        print("Current:", current)
+        neighbours = [current - 1, current + 1]
+        best = current
+        for neighbour in neighbours:
+            if heuristic(neighbour, goal) < heuristic(best, goal):
+                best = neighbour
+        if best == current:
+            print("No better neighbour found")
+            break
+        current = best
+    print("Final:", current)
+    if current == goal:
+        print("Goal reached")
+    else:
+        print("Goal not reached")
+
+start = int(input("Enter start value: "))
+goal = int(input("Enter goal value: "))
+hill_climbing(start, goal)
+
+Aim
+To implement the Hill Climbing algorithm in Python to reach a goal state by selecting the best neighbouring state.
+Theory
+Hill Climbing is a heuristic search algorithm used in Artificial Intelligence to solve optimization problems. It starts from an initial state and continuously moves towards a better neighbouring state based on a heuristic function.
+
+In this program, the heuristic function calculates the absolute difference between the current state and the goal state. The algorithm considers two neighbours: current value minus one and current value plus one. It selects the neighbour that has a smaller heuristic value and continues until the goal is reached or no better neighbour is found.
+Algorithm
+1. Start.
+2. Take the starting value and goal value as input.
+3. Set the current state equal to the starting value.
+4. Calculate the heuristic value of the current state.
+5. Generate two neighbours: current state minus one and current state plus one.
+6. Compare the heuristic values of the neighbours with the current state.
+7. Select the neighbour with the lowest heuristic value.
+8. If no better neighbour is found, stop the search.
+9. Repeat until the goal is reached.
+10. Display the final state and whether the goal was reached.
+11. Stop.
+Conclusion
+The Hill Climbing algorithm was successfully implemented using Python. It selects the neighbouring state with the lowest heuristic value to move towards the goal. This demonstrates the use of heuristic-based search for solving simple optimization problems.
